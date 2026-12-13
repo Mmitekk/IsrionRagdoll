@@ -1,0 +1,33 @@
+{
+	"FileVersion": 3,
+	"Version": 1,
+	"VersionName": "1.0.0",
+	"FriendlyName": "Isrion Ragdoll",
+	"Description": "Реалистичный анатомический рэгдолл, Active Collapse, физические реакции на удары, автозасыпание и подъём (Get-Up) для персонажей IsrionAutoRig с сохранением RBAN-цепочек и Chaos Cloth.",
+	"Category": "Physics",
+	"CreatedBy": "Isrion Team",
+	"CreatedByURL": "",
+	"DocsURL": "",
+	"MarketplaceURL": "",
+	"SupportURL": "",
+	"EngineVersion": "5.9.0",
+	"CanContainContent": false,
+	"IsBetaVersion": false,
+	"IsExperimentalVersion": false,
+	"Installed": false,
+	"SupportedTargetPlatforms": [
+		"Win64"
+	],
+	"Modules": [
+		{
+			"Name": "IsrionRagdoll",
+			"Type": "Runtime",
+			"LoadingPhase": "Default"
+		},
+		{
+			"Name": "IsrionRagdollEditor",
+			"Type": "Editor",
+			"LoadingPhase": "Default"
+		}
+	]
+}

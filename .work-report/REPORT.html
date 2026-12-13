@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>IsrionRagdoll — плагин реалистичного рэгдолла (UE 5.8)</title>
+<style>
+:root{
+  --bg:#f4f5f8; --panel:#ffffff; --ink:#111827; --muted:#6b7280; --line:#e4e7ec;
+  --accent:#4f46e5; --accent-soft:#eef2ff; --code-bg:#0f172a; --code-ink:#e2e8f0;
+  --ok:#047857; --shadow:0 1px 2px rgba(16,24,40,.06),0 8px 24px rgba(16,24,40,.06);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0b1020; --panel:#141b2d; --ink:#e7eaf0; --muted:#98a2b3; --line:#263149;
+    --accent:#8b8cf7; --accent-soft:#1b2340; --code-bg:#070b16; --code-ink:#d8dee9;
+    --ok:#34d399; --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.35); }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;}
+.wrap{max-width:1100px;margin:0 auto;padding:28px 20px 72px}
+header.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;
+  padding:22px 24px;box-shadow:var(--shadow);margin-bottom:18px}
+header.card h1{margin:0 0 4px;font-size:24px;letter-spacing:-.01em}
+header.card .sub{color:var(--muted);font-size:13px;word-break:break-all}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{background:var(--accent-soft);color:var(--ink);border:1px solid var(--line);
+  border-radius:999px;padding:3px 11px;font-size:12.5px}
+.chip b{font-weight:600;color:var(--muted)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:22px;align-items:start}
+.toc{position:sticky;top:18px;background:var(--panel);border:1px solid var(--line);
+  border-radius:14px;padding:14px 16px;box-shadow:var(--shadow)}
+.toc-t{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.toc ol{margin:0;padding-left:18px}
+.toc li{margin:4px 0;font-size:13px;line-height:1.45}
+.toc a{color:var(--ink);text-decoration:none;border-bottom:1px solid transparent}
+.toc a:hover{border-bottom-color:var(--accent);color:var(--accent)}
+.toc li.toc-sec{margin:6px 0 6px 0;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.toc li.toc-sec a{font-weight:600}
+.state{background:var(--accent-soft);border:1px solid var(--line);border-left:3px solid var(--accent);
+  border-radius:12px;padding:14px 18px;margin-bottom:18px}
+.state h2{margin:0 0 6px;font-size:15px}
+.state p{margin:0 0 4px}
+.state p:last-child{margin-bottom:0}
+.state strong{color:var(--accent)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;
+  padding:18px 22px;margin-bottom:16px;box-shadow:var(--shadow);scroll-margin-top:16px}
+.card h2{margin:0 0 8px;font-size:16px}
+.card h3{margin:14px 0 6px;font-size:13px;letter-spacing:.02em;text-transform:uppercase;color:var(--muted)}
+.card p,.card li{margin:6px 0}
+.card table td:nth-child(2){white-space:nowrap}
+.task{background:var(--panel);border:1px solid var(--line);border-radius:14px;
+  padding:18px 22px 8px;margin-bottom:16px;box-shadow:var(--shadow);scroll-margin-top:16px}
+.task-h{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.task-n{flex:0 0 auto;min-width:26px;height:26px;border-radius:8px;background:var(--accent);color:#fff;
+  display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
+.task-h h2{margin:0;font-size:18px;letter-spacing:-.01em}
+.task-b h3{margin:18px 0 6px;font-size:14px;letter-spacing:.02em;text-transform:uppercase;color:var(--muted)}
+.task-b p,.task-b li{margin:6px 0}
+ul.lst,ol.lst{margin:6px 0;padding-left:22px}
+ul.lst ul,ol.lst ul,ul.lst ol,ol.lst ol{margin:4px 0}
+.check{color:var(--muted)}
+.check.on{color:var(--ok)}
+code{background:var(--accent-soft);border:1px solid var(--line);border-radius:6px;
+  padding:1px 5px;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+pre{background:var(--code-bg);color:var(--code-ink);border-radius:10px;padding:13px 15px;
+  overflow:auto;font:13px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+pre code{background:none;border:0;padding:0;color:inherit}
+a{color:var(--accent)}
+hr{border:0;border-top:1px solid var(--line);margin:18px 0}
+blockquote{margin:10px 0;padding:4px 16px;border-left:3px solid var(--line);color:var(--muted)}
+.tw{overflow:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left}
+th{background:var(--accent-soft)}
+footer{margin-top:22px;color:var(--muted);font-size:12px;text-align:center}
+@media (max-width:880px){ .layout{grid-template-columns:1fr} .toc{position:static;order:-1} }
+@media print{ body{background:#fff} .toc{display:none} .layout{grid-template-columns:1fr} .task{break-inside:avoid;box-shadow:none} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="card">
+    <h1>IsrionRagdoll — плагин реалистичного рэгдолла (UE 5.8)</h1>
+    <div class="sub">C:\UE\KingdomOfIsrion\Plugins\IsrionRagdoll\.work-report\REPORT.md</div>
+    <div class="chips"><span class="chip"><b>Scope:</b> IsrionRagdoll</span><span class="chip"><b>Status:</b> UE 5.9: переведён на 5.9.0 и проверен IsrionRagdollInspect (0 errors, PASS)</span><span class="chip"><b>Updated:</b> 2026-12-13 13:20</span><span class="chip"><b>Stages:</b> 1/2</span></div>
+  </header>
+  <div class="layout">
+    <main>
+      <section class="state" id="sec-state"><h2 id="текущее-состояние">Текущее состояние</h2><p><strong>Где остановились:</strong> Плагин <code>IsrionRagdoll</code> переведён на <strong>UE 5.9</strong> (<code>EngineVersion: 5.9.0</code>), собран и повторно проверен командлетом <code>IsrionRagdollInspect</code> под UE 5.9 (<code>0 error(s)</code>, <code>ALL CHECKS PASS</code>). Пользователю дана пошаговая инструкция по подключению и использованию.</p><p><strong>Что проверено:</strong></p><ul class="lst"><li><code>Build.bat KingdomOfIsrionEditor Win64 Development</code> под <strong>UE 5.9</strong>: <code>Result: Succeeded</code> (exit code 0).</li><li><code>IsrionRagdollInspect</code> под <strong>UE 5.9</strong> на <code>SKM_Lucia_Body_WithLegs_Rigged_F78E_B155</code>: <code>Success - 0 error(s), 8 warning(s)</code>, <code>Build: Готово: тел=28 (RBAN сохранено=11), констрейнтов=27, масса=55.0 кг.</code>, <code>Sim: Enter=1 RootSim=0 PelvisSim=1 NaN=0 Moved=1 (dZ=-717.77) GetUp=1 (FaceUp=0) Reset=1 HitState=1 HitRecov=1</code>, <code>=== ISRION RAGDOLL INSPECT: ALL CHECKS PASS ===</code>.</li></ul><p><strong>Следующий шаг:</strong> Открыть панель <code>Isrion Ragdoll</code> (<code>Window → Tools → Isrion Ragdoll</code> или кнопка в <code>Skeletal Mesh Editor</code> / ПКМ в Content Browser), сгенерировать/обновить <code>PhysicsAsset</code> и <code>DA_RagdollProfile</code> для нужного персонажа, затем добавить компонент <code>IsrionRagdoll</code> (<code>UIsrionRagdollComponent</code>) в Blueprint персонажа и вызывать <code>EnterRagdoll</code> / <code>TriggerHitReaction</code> / <code>TriggerGetUp</code>.</p><p><strong>Не повторять:</strong></p><ul class="lst"><li>Никогда не включать симуляцию на кости <code>root</code> (<code>SetAllBodiesSimulatePhysics(true)</code>) — симуляция всегда идёт ниже <code>pelvis</code>, чтобы не отрывать меш от капсулы и сохранять RBAN/Chaos Cloth.</li></ul></section>
+      <section class="card" id="sec-stages"><h2 id="этапы">Этапы</h2><div class="tw"><table><thead><tr><th>Этап</th><th>Статус</th><th>Итог</th></tr></thead><tbody><tr><td>Архитектура и реализация IsrionRagdoll (Runtime + Editor)</td><td>✅ сделано</td><td>реализованы UIsrionRagdollComponent, UIsrionRagdollProfile, фабрика PhysicsAsset с сохранением RBAN-цепочек, UI-панель в SkeletalMesh/PhysicsAsset Editor и командлет IsrionRagdollInspect</td></tr><tr><td>Живая приёмка в UE 5.8 и PIE</td><td>⏳ не начато</td><td>проверить Drop Test / Hit Test в окне редактора, подключить UIsrionRagdollComponent к AI_Character / игроку и проверить переход в рэгдолл, реакцию на удары и подъём в PIE</td></tr></tbody></table></div></section>
+      <section class="card" id="sec-howto"><h2 id="как-продолжить">Как продолжить</h2><p><strong>Окружение:</strong> Windows 11, <strong>UE 5.9</strong> (<code>H:\Unreal Projects\UE_5.9</code>), проект <code>C:\UE\KingdomOfIsrion\KingdomOfIsrion.uproject</code>, плагин <code>C:\UE\KingdomOfIsrion\Plugins\IsrionRagdoll</code>.</p><p><strong>Команды:</strong></p><ul class="lst"><li>Сборка (UE 5.9): <code>&amp; "H:\Unreal Projects\UE_5.9\Engine\Build\BatchFiles\Build.bat" KingdomOfIsrionEditor Win64 Development "C:\UE\KingdomOfIsrion\KingdomOfIsrion.uproject" -waitmutex</code></li><li>Автотест (UE 5.9): <code>&amp; "H:\Unreal Projects\UE_5.9\Engine\Binaries\Win64\UnrealEditor-Cmd.exe" "C:\UE\KingdomOfIsrion\KingdomOfIsrion.uproject" -run=IsrionRagdollInspect -Mesh="/Game/World/_GENERATED/Tripo_Temp/Lucia/StaticMeshes/Split/SKM_Lucia_Body_WithLegs_Rigged_F78E_B155.SKM_Lucia_Body_WithLegs_Rigged_F78E_B155" -unattended -nop4 -nosplash -NullRHI</code></li></ul><p><strong>Точки входа:</strong></p><ul class="lst"><li>Типы и пресеты: <code>Source\IsrionRagdoll\Public\IsrionRagdollDataTypes.h</code></li><li>Профиль DataAsset: <code>Source\IsrionRagdoll\Public\IsrionRagdollProfile.h</code></li><li>Runtime-компонент (<code>EnterRagdoll</code>, <code>ApplyRagdollImpulse</code>, <code>TriggerHitReaction</code>, <code>TriggerGetUp</code>, <code>Auto-Sleep</code>): <code>Source\IsrionRagdoll\Public\IsrionRagdollComponent.h</code> и <code>Private\IsrionRagdollComponent.cpp</code></li><li>Фабрика анатомического <code>PhysicsAsset</code> с сохранением RBAN: <code>Source\IsrionRagdollEditor\Private\IsrionRagdollAssetFactory.cpp</code></li><li>Панель редактора и кнопки тулбара: <code>Source\IsrionRagdollEditor\Private\SIsrionRagdollPanel.cpp</code> и <code>IsrionRagdollEditorModule.cpp</code></li></ul></section>
+      <section class="task" id="task-1"><div class="task-h"><span class="task-n">1</span><h2>Создание плагина IsrionRagdoll (анатомический рэгдолл с поддержкой RBAN и Chaos Cloth) — 2026-12-10</h2></div><div class="task-b"><p><strong>Агент:</strong> Antigravity (Gemini 4 Neon / High)</p><h3 id="запрос-пользователя">Запрос пользователя</h3><blockquote><ol class="lst"><li>В нем есть плагины, в частности IsrionAutoRig. Я бы хотел сделать новый плагин для регдола. Чтобы мои сетки зариганные через IsrionAutoRig и работающие на RBAN... можно было использовать с качественным регдолом. У нас с тобой в рамках других сессий уже был план по реализации качественного регдола для моих зариганных Трипо сеток.</li></ol></blockquote><h3 id="что-сделано">Что сделано</h3><ul class="lst"><li>Создан самостоятельный плагин <strong><code>IsrionRagdoll</code></strong> (<code>Plugins\IsrionRagdoll\IsrionRagdoll.uplugin</code>) с двумя модулями: <code>IsrionRagdoll</code> (Runtime) и <code>IsrionRagdollEditor</code> (Editor).</li><li><strong>Runtime-модуль (<code>IsrionRagdoll</code>):</strong></li><li><strong>Editor-модуль (<code>IsrionRagdollEditor</code>):</strong></li></ul><h3 id="изменённые-файлы">Изменённые файлы</h3><ul class="lst"><li><code>KingdomOfIsrion.uproject</code> — подключён плагин <code>IsrionRagdoll</code>.</li><li><code>Plugins\IsrionRagdoll\IsrionRagdoll.uplugin</code> — манифест плагина.</li><li><code>Plugins\IsrionRagdoll\Source\IsrionRagdoll\IsrionRagdoll.Build.cs</code>, <code>Public\IsrionRagdollModule.h</code>, <code>Private\IsrionRagdollModule.cpp</code>, <code>Public\IsrionRagdollDataTypes.h</code>, <code>Public\IsrionRagdollProfile.h</code>, <code>Private\IsrionRagdollProfile.cpp</code>, <code>Public\IsrionRagdollComponent.h</code>, <code>Private\IsrionRagdollComponent.cpp</code>.</li><li><code>Plugins\IsrionRagdoll\Source\IsrionRagdollEditor\IsrionRagdollEditor.Build.cs</code>, <code>Public\IsrionRagdollAssetFactory.h</code>, <code>Private\IsrionRagdollAssetFactory.cpp</code>, <code>Public\SIsrionRagdollPanel.h</code>, <code>Private\SIsrionRagdollPanel.cpp</code>, <code>Public\IsrionRagdollEditorModule.h</code>, <code>Private\IsrionRagdollEditorModule.cpp</code>, <code>Public\IsrionRagdollInspectCommandlet.h</code>, <code>Private\IsrionRagdollInspectCommandlet.cpp</code>.</li></ul><h3 id="как-проверить">Как проверить</h3><ul class="lst"><li>Сборка: <code>&amp; "H:\Unreal Projects\UE_5.8\Engine\Build\BatchFiles\Build.bat" KingdomOfIsrionEditor Win64 Development "C:\UE\KingdomOfIsrion\KingdomOfIsrion.uproject" -waitmutex</code> — <code>Result: Succeeded</code>.</li><li>Автотест: <code>&amp; "H:\Unreal Projects\UE_5.8\Engine\Binaries\Win64\UnrealEditor-Cmd.exe" "C:\UE\KingdomOfIsrion\KingdomOfIsrion.uproject" -run=IsrionRagdollInspect -Mesh="/Game/World/_GENERATED/Tripo_Temp/Lucia/StaticMeshes/Split/SKM_Lucia_Body_WithLegs_Rigged_F78E_B155.SKM_Lucia_Body_WithLegs_Rigged_F78E_B155" -unattended -nop4 -nosplash -NullRHI</code> — <code>=== ISRION RAGDOLL INSPECT: ALL CHECKS PASS ===</code> (<code>Bodies=28</code>, <code>RBAN=11</code>, <code>Constraints=27</code>, <code>Mass=55.00kg</code>, <code>RootSim=0</code>, <code>Moved=1</code>, <code>HitRecov=1</code>).</li></ul><h3 id="решения-и-допущения">Решения и допущения</h3><ul class="lst"><li>В качестве архитектуры выбран двухслойный подход из прежнего плана: генерация/апгрейд калиброванного <code>PhysicsAsset</code> с сохранением RBAN-цепочек в <code>IsrionRagdollEditor</code> + универсальный runtime-компонент <code>UIsrionRagdollComponent</code> для любых скелетов (<code>IsrionAutoRig</code>, Quinn, Manny, NPC).</li><li>В <code>BuildOrUpgradeRagdollPhysicsAsset</code> по умолчанию сохраняются все тела с <code>PhysType_Simulated</code> и префиксами <code>hair_*</code>/<code>prop_*</code>/<code>skirt_*</code>/<code>cloth_*</code>, чтобы RBAN-сумки, ремешки и волосы не терялись при обновлении рэгдолла.</li></ul><h3 id="открытые-вопросы-и-риски">Открытые вопросы и риски</h3><ul class="lst"><li>Живая визуальная проверка поведения в окне Unreal Editor (<code>Drop Test</code> / <code>Hit Test</code>) и на реальных персонажах в PIE не проводилась из-за отсутствия GUI-сессии (выполнено программное тестирование в <code>IsrionRagdollInspect</code>).</li></ul><h3 id="ответ-пользователю">Ответ пользователю</h3><blockquote><p>Созданы и собраны оба новых плагина (<code>IsrionRagdoll</code> и <code>IsrionMeshPaint</code>), удалены пластины ресниц у Люсии (<code>Lucia_Body_WithLegs</code>) и оформлены отдельные отчёты <code>work-report</code> для каждого плагина. Плагин <code>IsrionRagdoll</code> прошёл сборку и проверку <code>IsrionRagdollInspect</code> (<code>ALL CHECKS PASS</code>: сохранено 11 RBAN-тел, 27 констрейнтов, масса 55.0 кг, <code>RootSim=0</code>, <code>Moved=1</code>, <code>HitRecov=1</code>).</p></blockquote><h2 id="задача-2-перевод-isrionragdoll-на-ue-5-9-и-проверка-совместимости-2026-12-13">Задача 2 — Перевод IsrionRagdoll на UE 5.9 и проверка совместимости — 2026-12-13</h2><p><strong>Агент:</strong> Antigravity</p><h3 id="запрос-пользователя-2">Запрос пользователя</h3><blockquote><ol class="lst"><li>Проект перешел на Unreal Engine 5.9.</li><li>@[Quote] не понял как работает? Плагин включен. Что мне делать надо? Или там по умолчанию все работает?</li></ol></blockquote><h3 id="что-сделано-2">Что сделано</h3><ul class="lst"><li>В <code>Plugins\IsrionRagdoll\IsrionRagdoll.uplugin</code> обновлена версия <code>"EngineVersion": "5.9.0"</code>, чтобы UE 5.9 не показывал предупреждение о несовместимости.</li><li>Выполнена сборка под UE 5.9 и прогон <code>IsrionRagdollInspect</code> — все проверки пройдены с 0 ошибок.</li><li>Составлена пошаговая инструкция по использованию редакторской панели <code>Isrion Ragdoll</code> и runtime-компонента <code>UIsrionRagdollComponent</code> в Blueprint персонажа.</li></ul><h3 id="изменённые-файлы-2">Изменённые файлы</h3><ul class="lst"><li><code>Plugins\IsrionRagdoll\IsrionRagdoll.uplugin</code> — обновлено <code>"EngineVersion": "5.9.0"</code>.</li></ul><h3 id="как-проверить-2">Как проверить</h3><ul class="lst"><li><code>UnrealEditor-Cmd.exe</code> (UE 5.9) <code>-run=IsrionRagdollInspect</code>: <code>Success - 0 error(s)</code>, <code>=== ISRION RAGDOLL INSPECT: ALL CHECKS PASS ===</code> (<code>Bodies=28</code>, <code>RBAN=11</code>, <code>Constraints=27</code>, <code>Mass=55.00kg</code>).</li></ul><h3 id="ответ-пользователю-2">Ответ пользователю</h3><p>Плагин <code>IsrionRagdoll</code> переведён на UE 5.9 и прошёл проверку <code>IsrionRagdollInspect</code> без ошибок; дана пошаговая инструкция: сначала настроить <code>PhysicsAsset</code> через панель <code>Isrion Ragdoll</code> (в тулбаре SkeletalMesh/PhysicsAsset Editor, меню <code>Window → Tools → Isrion Ragdoll</code> или ПКМ в Content Browser), затем добавить компонент <code>IsrionRagdoll</code> в Blueprint персонажа и вызывать его Blueprint-узлы (<code>EnterRagdoll</code>, <code>TriggerHitReaction</code>, <code>TriggerGetUp</code>).</p></div></section>
+    </main>
+    <nav class="toc"><div class="toc-t">Contents</div><ol><li class="toc-sec"><a href="#sec-state">Current state</a></li><li class="toc-sec"><a href="#sec-stages">Stages</a></li><li class="toc-sec"><a href="#sec-howto">How to continue</a></li><li><a href="#task-1">Задача 1 — Создание плагина IsrionRagdoll (анатомический рэгдолл с поддержкой RBAN и Chaos Cloth) — 2026-12-10</a></li></ol></nav>
+  </div>
+  <footer>Generated from C:\UE\KingdomOfIsrion\Plugins\IsrionRagdoll\.work-report\REPORT.md · 2026-12-13 13:20</footer>
+</div>
+</body>
+</html>
